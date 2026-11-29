@@ -1,0 +1,56 @@
+# ---------- Dependencies ----------
+node_modules/
+.pnpm-store/
+
+# ---------- Build output ----------
+dist/
+build/
+coverage/
+web-build/
+
+# ---------- Secrets (never commit plain secrets) ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_ed25519*
+id_rsa*
+*.jks
+*.p12
+*.mobileprovision
+# SOPS-encrypted files (e.g. secrets.enc.yaml) are safe to commit and are NOT ignored
+
+# ---------- Docker and local data ----------
+pgdata/
+backups/
+docker-compose.override.yml
+
+# ---------- Terraform ----------
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+!example.tfvars
+
+# ---------- Ansible ----------
+*.retry
+.vault_pass
+vault_password*
+
+# ---------- Expo / React Native (app/) ----------
+.expo/
+app/ios/
+app/android/
+
+# ---------- Logs ----------
+*.log
+npm-debug.log*
+
+# ---------- OS and editors ----------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
