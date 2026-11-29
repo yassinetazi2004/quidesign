@@ -1,0 +1,29 @@
+# Git
+.git
+.gitignore
+
+# IDE and editor files
+.vscode
+.idea
+*.sublime-*
+
+# Dependencies
+node_modules
+
+# Build and runtime artifacts
+bin
+obj
+*.log
+
+# Environment and secrets
+.env
+.env.*
+*.local
+
+# Tests and coverage
+coverage
+.nyc_output
+
+# OS files
+.DS_Store
+Thumbs.db
