@@ -24,8 +24,29 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: postgres://${DB_USER:-app}:${DB_PASSWORD}@db:5432/${DB_NAME:-designapp}
+    # Kept on localhost only, for debugging through an SSH tunnel.
+    # Remove this block later so Caddy is the only way in.
     ports:
       - "127.0.0.1:3000:3000"
 
+  caddy:
+    image: caddy:2-alpine
+    container_name: design-caddy
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
 volumes:
   pgdata:
+  caddy_data:
+  caddy_config:

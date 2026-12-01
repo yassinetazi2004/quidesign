@@ -1,0 +1,15 @@
+# Site address comes from the SITE_ADDRESS variable (set in .env, passed in by compose.yaml).
+#   ":80"           -> plain HTTP on port 80, for testing without a domain
+#   "api.example.com" -> automatic HTTPS (Let's Encrypt) for that domain
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	# "api" is the compose service name; inside the caddy container,
+	# "localhost" would mean the caddy container itself.
+	reverse_proxy api:3000
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+	}
+}
